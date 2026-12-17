@@ -1,0 +1,32 @@
+plugins { id 'java' }
+group = 'dk.bjarkemt'
+version = '0.9.6-beta'
+repositories {
+    maven { url = 'https://repo.runelite.net'
+        content { includeGroupByRegex('net\\.runelite.*') }
+    }
+    mavenCentral()
+}
+def rlVersion = findProperty('runeLiteVersion') ?: 'latest.release'
+dependencies {
+    compileOnly "net.runelite:client:$rlVersion"
+    testImplementation "net.runelite:client:$rlVersion"
+    testImplementation "net.runelite:jshell:$rlVersion"
+    testImplementation 'junit:junit:4.13.2'
+}
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release.set(11)
+}
+tasks.register('run', JavaExec) {
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dk.bjarkemt.grouplog.Launcher'
+    jvmArgs '-ea'
+    args '--developer-mode'
+}
+test { systemProperty 'java.awt.headless', 'true' }
+tasks.register('localSmoke', JavaExec) {
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dk.bjarkemt.grouplog.LocalSmoke'
+    jvmArgs '-Djava.awt.headless=true'
+}
