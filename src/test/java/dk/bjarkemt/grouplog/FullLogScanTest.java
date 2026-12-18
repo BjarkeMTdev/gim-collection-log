@@ -51,10 +51,8 @@ public class FullLogScanTest {
 
   private Catalogue sample(int... ids) {
     JsonObject input =
-        new Gson()
-            .fromJson(
-                "{version:1,announcement:'',bosses:[{id:'one',name:'Boss',aliases:'',category:'Bosses',iconId:null,drops:[]}]}",
-                JsonObject.class);
+        new JsonParser().parse(
+            "{version:1,announcement:'',bosses:[{id:'one',name:'Boss',aliases:'',category:'Bosses',iconId:null,drops:[]}]}").getAsJsonObject();
     JsonArray list =
         input.getAsJsonArray("bosses").get(0).getAsJsonObject().getAsJsonArray("drops");
     for (int id : ids) {

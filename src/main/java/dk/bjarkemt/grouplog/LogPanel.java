@@ -47,7 +47,7 @@ final class LogPanel extends PluginPanel {
   private final JPanel rows = column();
   private final JScrollPane scroll = new JScrollPane(rows);
   private final JPasswordField password = new JPasswordField();
-  private final JCheckBox remember = new JCheckBox("Remember on this device", true);
+  private final JCheckBox remember = new JCheckBox("Remember on this device", false);
   private final JLabel note = label(" ", GOLD, 11),
       group = label("Connecting…", GOLD, 12),
       summary = label(" ", MUTED, 11);
@@ -203,13 +203,14 @@ final class LogPanel extends PluginPanel {
     form.add(label("Member token", GOLD, 12));
     form.add(sized(password, 30));
     space(form, 6);
+    remember.setSelected(false);
     remember.setOpaque(false);
     remember.setFont(font(12).deriveFont(Font.BOLD));
     remember.setForeground(WHITE);
     form.add(sized(remember, 25));
     for (String text :
         new String[] {
-          "Saves an unencrypted local file.",
+          "If checked, saves token as text.",
           "Uncheck on a shared computer.",
           " ",
           "The group service receives your",
@@ -221,7 +222,7 @@ final class LogPanel extends PluginPanel {
       form.add(label(text, MUTED, 11));
       space(form, 3);
     }
-    JLabel domain = label("Cloudflare · hosted beta", GOLD, 11);
+    JLabel domain = label("Group service · Cloudflare", GOLD, 11);
     domain.setToolTipText(Website.ORIGIN);
     form.add(domain);
     String address = Website.ORIGIN.substring(8);
@@ -257,8 +258,8 @@ final class LogPanel extends PluginPanel {
   }
 
   private boolean configured() {
-    if (hostedBeta()) return true;
-    note.setText("Check the beta destination.");
+    if (trustedOrigin()) return true;
+    note.setText("Check the service address.");
     return false;
   }
 
@@ -474,7 +475,7 @@ final class LogPanel extends PluginPanel {
     review.add(new JScrollPane(detail), BorderLayout.CENTER);
     boolean shareable = log.complete && !log.items.isEmpty();
     Object[] message = {
-      "Hosted beta · " + log.character + "  ·  " + before.group,
+      "GIM Log · " + log.character + "  ·  " + before.group,
       review,
       shareable
           ? "Share all matched quantities at once. Unlisted items and manual counts stay intact."
@@ -550,7 +551,7 @@ final class LogPanel extends PluginPanel {
       FullLog log,
       boolean forget,
       AutoSyncGate.Opening opening) {
-    if (opening != null && (!autoGate.allows(opening) || !hostedBeta())) {
+    if (opening != null && (!autoGate.allows(opening) || !trustedOrigin())) {
       autoCancelled(session);
       return;
     }
@@ -664,7 +665,7 @@ final class LogPanel extends PluginPanel {
   public void onActivate() {
     active = true;
     timer.start();
-    if (!checked && hostedBeta()) {
+    if (!checked && trustedOrigin()) {
       checked = true;
       try {
         String key = store.read();
@@ -1372,7 +1373,7 @@ final class LogPanel extends PluginPanel {
     autoId = id;
     autoName = name == null ? "" : name;
     // Restore in the background only when this character chose both saved login and auto-sync.
-    if (!checked && site == null && hostedBeta() && AutoSyncGate.valid(id)) {
+    if (!checked && site == null && trustedOrigin() && AutoSyncGate.valid(id)) {
       try {
         String key = store.read();
         if (key != null && store.automatic(key, id)) connect(key, false);
@@ -1384,13 +1385,13 @@ final class LogPanel extends PluginPanel {
     showAuto();
   }
 
-  static boolean hostedBeta() {
+  static boolean trustedOrigin() {
     return "https://gim-log.dev".equals(Website.ORIGIN);
   }
 
   private void showAuto() {
     boolean visible =
-        gameThread != null && site != null && data != null && data.collectionPreview && hostedBeta();
+        gameThread != null && site != null && data != null && data.collectionPreview && trustedOrigin();
     autoBox.setVisible(visible && !editingTarget);
     boolean available = visible && AutoSyncGate.valid(autoId) && observedAccount == autoId;
     autoBox.setEnabled(available);
@@ -1417,7 +1418,7 @@ final class LogPanel extends PluginPanel {
     boolean enable = autoBox.isSelected();
     autoBox.setSelected(false);
     autoGate.configure(0, false);
-    if (session == null || site != session || id != observedAccount || !hostedBeta()) return;
+    if (session == null || site != session || id != observedAccount || !trustedOrigin()) return;
     if (enable) {
       String message =
           "Turn on auto-sync for "
@@ -1433,6 +1434,7 @@ final class LogPanel extends PluginPanel {
               + "\nThe service receives your "
               + "group token, random profile key, revisions, matched IDs and counts. It sees your"
               + " IP.\n"
+              + "After a full sync, unchanged matches can be skipped during this connection.\n"
               + "Your character name and account ID stay local. The group sees item totals only.\n"
               + "The server stores separate counts until removed or the group is deleted.\n"
               + "Your profile key stays unencrypted on this device. Five profiles per group.\n"
@@ -1447,7 +1449,7 @@ final class LogPanel extends PluginPanel {
           javax.swing.JOptionPane.showOptionDialog(
               autoBox,
               message,
-              "Hosted beta · Auto-sync",
+              "GIM Log · Auto-sync",
               javax.swing.JOptionPane.OK_CANCEL_OPTION,
               javax.swing.JOptionPane.QUESTION_MESSAGE,
               null,
@@ -1476,7 +1478,7 @@ final class LogPanel extends PluginPanel {
 
   void autoStart(AutoSyncGate.Opening opening) {
     if (!autoGate.allows(opening)
-        || !hostedBeta()
+        || !trustedOrigin()
         || !autoBox.isSelected()
         || autoSession != site
         || observedAccount != opening.account) return;

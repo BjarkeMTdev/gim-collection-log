@@ -3,6 +3,7 @@ package dk.bjarkemt.grouplog;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import java.io.IOException;
+import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 import okhttp3.*;
@@ -45,7 +46,7 @@ final class Website {
             .url(ORIGIN + "/v1/" + action)
             .header("Authorization", "Bearer " + member)
             .header("Cache-Control", "no-store")
-            .header("User-Agent", "GIM-Collection-Log/0.9.9 (RuneLite)")
+            .header("User-Agent", "GIM-Collection-Log/1.0.0 (RuneLite)")
             .post(RequestBody.create(MediaType.get("application/json"), gson.toJson(payload)))
             .build();
     try (Response r = client.newCall(req).execute()) {
@@ -113,40 +114,27 @@ final class Website {
     return snapshot("target", p);
   }
 
-  // One acknowledged upload per connected session. Never cache a failed request.
-  private String syncedProfile;
-  private java.util.Map<Integer, Integer> syncedItems;
-  private int syncedRevision;
-  private int syncedCatalogue;
+  // Session only. The server merges positive quantities and retains omitted entries.
+  private final SyncChanges changes = new SyncChanges();
 
   Catalogue.Snapshot automaticCollection(
-      String secret, Catalogue.Snapshot previous, java.util.Map<Integer, Integer> items)
+      String secret, Catalogue.Snapshot previous, Map<Integer, Integer> items)
       throws IOException {
-    if (secret.equals(syncedProfile)
-        && previous.version == syncedRevision
-        && previous.catalog.version == syncedCatalogue
-        && items.equals(syncedItems)) {
-      return previous;
-    }
-    Catalogue.Snapshot next = collection(secret, previous, items, false);
-    if (next.catalog.version == previous.catalog.version) {
-      syncedItems = new java.util.HashMap<>(items);
-      syncedRevision = next.version;
-      syncedCatalogue = next.catalog.version;
-      syncedProfile = secret;
-    }
+    Map<Integer, Integer> send = changes.select(secret, previous, items);
+    if (send.isEmpty()) return previous;
+    Catalogue.Snapshot next = collection(secret, previous, send, false);
+    if (next.catalog.version == previous.catalog.version) changes.confirm(secret, next, items);
     return next;
   }
 
   Catalogue.Snapshot collection(
       String secret,
       Catalogue.Snapshot previous,
-      java.util.Map<Integer, Integer> items,
+      Map<Integer, Integer> items,
       boolean forget)
       throws IOException {
     JsonObject p = new JsonObject();
-    syncedProfile = null;
-    syncedItems = null;
+    changes.clear();
     p.addProperty("secret", secret);
     if (!forget) {
       p.addProperty("revision", previous.version);

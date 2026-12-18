@@ -1,6 +1,6 @@
 plugins { id 'java' }
 group = 'dk.bjarkemt'
-version = '0.9.9-beta'
+version = '1.0.0'
 repositories {
     maven { url = 'https://repo.runelite.net'
         content { includeGroupByRegex('net\\.runelite.*') }
@@ -25,8 +25,3 @@ tasks.register('run', JavaExec) {
     args '--developer-mode'
 }
 test { systemProperty 'java.awt.headless', 'true' }
-tasks.register('localSmoke', JavaExec) {
-    classpath = sourceSets.test.runtimeClasspath
-    mainClass = 'dk.bjarkemt.grouplog.LocalSmoke'
-    jvmArgs '-Djava.awt.headless=true'
-}

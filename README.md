@@ -1,10 +1,12 @@
 # GIM Collection Log
 
-A fan-made-hobby-use Group collection log. The idea is to sync KC from WiseOldMan API from accepted group members + Sync ingame collection logs to create 1 total collection log for the group, to collectively hunt for 1 of each unique - for the group. To make the idea easy and fun to use - a RuneLite plugin is the go to way to use this concept.
+Find the drops your team still needs, set a shared target and update quantities from the RuneLite sidebar. Group KC appears once per boss. Items show first and latest KC when available.
 
-Group KC appears once on each boss. Item rows show first and latest drop KC, only when recorded.
+<img src="docs/signin.png" width="230" alt="Sign in with remembering disabled"> <img src="docs/bosses.png" width="230" alt="Boss list and filters"> <img src="docs/drops.png" width="230" alt="Zulrah drops and duplicate controls">
 
-Created using intellectual property belonging to Jagex Limited under the terms of Jagex's Fan Content Policy. This content is not endorsed by or affiliated with Jagex.
+Sidebar rendered with synthetic test data and sample sprites. Colours, fonts and controls may vary in RuneLite.
+
+> Created using intellectual property belonging to Jagex Limited under the terms of Jagex's Fan Content Policy. This content is not endorsed by or affiliated with Jagex.
 
 [Jagex Fan Content Policy](https://legal.jagex.com/docs/policies/fan-content-policy)
 
@@ -20,13 +22,13 @@ For licensing questions, copyright enquiries or requests to correct a credit, em
 
 [GIM Collection Log](https://gim-log.dev/) · [Setup](https://gim-log.dev/guide/) · [Privacy](https://gim-log.dev/privacy/)
 
-Maintained by BjarkeMTdev. This development version has no - as of yet -  Plugin Hub approval. Use a disposable group while testing.
+Maintained by BjarkeMTdev. This is a third-party service. Use a disposable group for testing. See the [network and client API review](REVIEW.md).
 
-One person creates the log and keeps the private owner key. Teammates enter the shared member token in the RuneLite sidebar. Never enter your game password nor other sensitive details. Search by boss or drop and filter for missing items. The website and plugin share the same data.
+One person [creates the log](https://gim-log.dev/#create) and keeps the private owner key. Teammates enter the shared member token in the RuneLite sidebar. Never enter your game password. Search by boss or drop and filter for missing items. The website and plugin share the same data.
 
 ## Collection sync
 
-The plugin, from default, starts with automatic sharing off. Open your own in-game Collection Log.
+Start with automatic sharing off. Open your own in-game Collection Log.
 Click Sync entire log, inspect the character, group and matched quantities,
 then choose Share all matches or Cancel. Search may open in the game.
 Keep the log open until the upload completes. Choose Open on web to check.
@@ -42,11 +44,10 @@ and reopen the log to retry. Check that First KC and Latest KC, if recorded,
 remain on items and Group KC appears once on the boss.
 
 ## Privacy and removal
-The plugin checks for changes every 90 seconds while the connected sidebar is active. Each automatic scan checks group state. Within one connection an identical automatic upload is skipped after success when the profile, group revision and catalogue version still match. Manual sharing always sends the reviewed items.
+The plugin checks for changes every 90 seconds while the connected sidebar is active. Each automatic scan checks group state. The first automatic upload shares all positive matches. During the same connection, later scans skip unchanged matches with confirmed item revisions. A new connection, profile or catalogue can require a full upload again. Manual sharing always sends the reviewed items.
 
 Connecting sends your IP, group token and edits to the hosted service.
-Remember on this device stores an unencrypted login file. Uncheck it on
-shared PCs. Saving a login alone does not enable collection sharing.
+**Remember on this device** starts unchecked for a new login. Checking it saves the member token as plain text. Sign out to clear a previously saved login. Leave it off on shared PCs. Saving a login alone does not enable collection sharing.
 A sync sends matched item IDs, counts, revisions and a random profile key.
 The sync payload excludes your character name and account ID. The optional
 website KC roster is separate and sends saved names to Wise Old Man.
@@ -54,8 +55,7 @@ The server stores counts under the profile key digest. Group members see
 totals and may infer individual changes. A manual count is a floor. A
 manual 3 plus a synced 3 displays 3. Unmatched items remain unchanged.
 One device per character, five profiles per group. Another device or losing
-the local profile key may cause duplicate contributions. No cross-device
-profile recovery is provided in this beta.
+the local profile key may cause duplicate contributions. There is no cross-device profile recovery.
 
 Uncheck Auto-sync on open to stop future automatic sends. In-flight requests
 can finish. Sign-out preserves the profile and consent. To remove the
@@ -66,7 +66,7 @@ group. Hosting backups may outlast deletion.
 
 ## Shared target
 
-Click the gold target to open its boss and see the full drop list. A gold line marks the target. Click "x" in the search bar to return to the catalogue.
+Click the gold target to open its boss and see the full drop list. A gold line marks the target. Click × in the search bar to return to the catalogue.
 
 Any member can hover over the target and click the pencil on the right, or use Tab to focus it. For a first target, click **Set group target**. Search or expand a boss and click **Set** beside a drop to save it for everyone. Use **Clear target** to remove it or **Cancel** to go back without saving. The picker leaves drop counts and KC untouched. If another member changes the target while you choose, the sidebar loads their choice and lets you decide again. Other members see changes on refresh or the next automatic update.
 
@@ -80,9 +80,6 @@ Group KC adds lifetime player kills, counting each credited participant. ≈ mar
 
 ## Maintainer build
 
-Use JDK 21 with the included Gradle wrapper. Run `./gradlew test run` from this folder to start the developer client. The target is pinned to https://gim-log.dev. No configure step is needed. The test-only `localSmoke` task routes synthetic data to a fresh loopback demo on port 8790. It never uses the staging service. No live game or Plugin Hub approval is implied.
+Use JDK 21 and run `./gradlew clean test run` (Windows `gradlew.bat clean test run`) in the repository root. This launches RuneLite in developer mode after tests pass. Use `./gradlew clean test` for tests alone. The client connects to https://gim-log.dev and edits affect the connected group.
 
-
-## Credits
-
-The BSD licence applies to the code. See [artwork sources](src/main/resources/ARTWORK.md) for the separate game assets.
+The [BSD licence](LICENSE) covers the plugin code. Artwork and bundled dependencies have separate terms listed above.

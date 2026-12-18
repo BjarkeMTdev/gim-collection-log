@@ -7,10 +7,8 @@ import org.junit.Test;
 
 public class CatalogueTest {
   private JsonObject sample() {
-    return new Gson()
-        .fromJson(
-            "{version:1,announcement:'News',bosses:[{id:'one',name:'Zulrah',aliases:'snake',category:'Bosses',iconId:null,drops:[{id:'two',name:'Fang',rate:'1/512',aliases:'',itemId:null}]}]}",
-            JsonObject.class);
+    return new JsonParser().parse(
+            "{version:1,announcement:'News',bosses:[{id:'one',name:'Zulrah',aliases:'snake',category:'Bosses',iconId:null,drops:[{id:'two',name:'Fang',rate:'1/512',aliases:'',itemId:null}]}]}").getAsJsonObject();
   }
 
   @Test
