@@ -1,8 +1,10 @@
 # GIM Collection Log
 
-Group KC appears once on each boss. Item rows show first and latest drop KC only when recorded.
+A fan-made-hobby-use Group collection log. The idea is to sync KC from WiseOldMan API from accepted group members + Sync ingame collection logs to create 1 total collection log for the group, to collectively hunt for 1 of each unique - for the group. To make the idea easy and fun to use - a RuneLite plugin is the go to way to use this concept.
 
-> Created using intellectual property belonging to Jagex Limited under the terms of Jagex's Fan Content Policy. This content is not endorsed by or affiliated with Jagex.
+Group KC appears once on each boss. Item rows show first and latest drop KC, only when recorded.
+
+Created using intellectual property belonging to Jagex Limited under the terms of Jagex's Fan Content Policy. This content is not endorsed by or affiliated with Jagex.
 
 [Jagex Fan Content Policy](https://legal.jagex.com/docs/policies/fan-content-policy)
 
@@ -18,13 +20,13 @@ For licensing questions, copyright enquiries or requests to correct a credit, em
 
 [GIM Collection Log](https://gim-log.dev/) · [Setup](https://gim-log.dev/guide/) · [Privacy](https://gim-log.dev/privacy/)
 
-Maintained by BjarkeMTdev. This development version has no Plugin Hub approval. Use a disposable group while testing.
+Maintained by BjarkeMTdev. This development version has no - as of yet -  Plugin Hub approval. Use a disposable group while testing.
 
-One person creates the log and keeps the private owner key. Teammates enter the shared member token in the RuneLite sidebar. Never enter your game password. Search by boss or drop and filter for missing items. The website and plugin share the same data.
+One person creates the log and keeps the private owner key. Teammates enter the shared member token in the RuneLite sidebar. Never enter your game password nor other sensitive details. Search by boss or drop and filter for missing items. The website and plugin share the same data.
 
 ## Collection sync
 
-Start with automatic sharing off. Open your own in-game Collection Log.
+The plugin, from default, starts with automatic sharing off. Open your own in-game Collection Log.
 Click Sync entire log, inspect the character, group and matched quantities,
 then choose Share all matches or Cancel. Search may open in the game.
 Keep the log open until the upload completes. Choose Open on web to check.
@@ -64,7 +66,7 @@ group. Hosting backups may outlast deletion.
 
 ## Shared target
 
-Click the gold target to open its boss and see the full drop list. A gold line marks the target. Click × in the search bar to return to the catalogue.
+Click the gold target to open its boss and see the full drop list. A gold line marks the target. Click "x" in the search bar to return to the catalogue.
 
 Any member can hover over the target and click the pencil on the right, or use Tab to focus it. For a first target, click **Set group target**. Search or expand a boss and click **Set** beside a drop to save it for everyone. Use **Clear target** to remove it or **Cancel** to go back without saving. The picker leaves drop counts and KC untouched. If another member changes the target while you choose, the sidebar loads their choice and lets you decide again. Other members see changes on refresh or the next automatic update.
 
