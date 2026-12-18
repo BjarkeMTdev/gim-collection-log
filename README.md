@@ -6,9 +6,17 @@ Group KC appears once on each boss. Item rows show first and latest drop KC only
 
 [Jagex Fan Content Policy](https://legal.jagex.com/docs/policies/fan-content-policy)
 
+## Credits and licensing
+
+Choose **Credits & licences** in the sidebar to read the notices and image sources offline, even before signing in. The website has a matching [credits page](https://gim-log.dev/credits/).
+
+[Third-party notices](THIRD-PARTY-NOTICES.md) · [Image sources](src/main/resources/ARTWORK.md)
+
+For licensing questions, copyright enquiries or requests to correct a credit, email BjarkeMTdev at [dev@bjarkemt.dk](mailto:dev@bjarkemt.dk). Please identify the work and where it appears.
+
 ## Play as a group
 
-[GIM Collection Log](https://gim-log-staging.gim-collection-logbjarkemtworkersdev.workers.dev/) · [Setup](https://gim-log-staging.gim-collection-logbjarkemtworkersdev.workers.dev/guide/) · [Privacy](https://gim-log-staging.gim-collection-logbjarkemtworkersdev.workers.dev/privacy/)
+[GIM Collection Log](https://gim-log.dev/) · [Setup](https://gim-log.dev/guide/) · [Privacy](https://gim-log.dev/privacy/)
 
 Maintained by BjarkeMTdev. This development version has no Plugin Hub approval. Use a disposable group while testing.
 
@@ -70,7 +78,7 @@ Group KC adds lifetime player kills, counting each credited participant. ≈ mar
 
 ## Maintainer build
 
-Use JDK 21 with the included Gradle wrapper. Run `./gradlew test run` from this folder to start the developer client. The target is pinned to the staging Worker. No configure step is needed. The test-only `localSmoke` task routes synthetic data to a fresh loopback demo on port 8790. It never uses the staging service. No live game or Plugin Hub approval is implied.
+Use JDK 21 with the included Gradle wrapper. Run `./gradlew test run` from this folder to start the developer client. The target is pinned to https://gim-log.dev. No configure step is needed. The test-only `localSmoke` task routes synthetic data to a fresh loopback demo on port 8790. It never uses the staging service. No live game or Plugin Hub approval is implied.
 
 
 ## Credits

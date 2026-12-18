@@ -8,7 +8,7 @@ import java.util.concurrent.TimeUnit;
 import okhttp3.*;
 
 final class Website {
-  static final String ORIGIN = "https://gim-log-staging.gim-collection-logbjarkemtworkersdev.workers.dev";
+  static final String ORIGIN = "https://gim-log.dev";
   static final String MEMBER = "gim_m_[a-f0-9]{32}\\.[A-Za-z0-9_-]{43}";
 
   static final class Revoked extends IOException {}
@@ -45,7 +45,7 @@ final class Website {
             .url(ORIGIN + "/v1/" + action)
             .header("Authorization", "Bearer " + member)
             .header("Cache-Control", "no-store")
-            .header("User-Agent", "GIM-Collection-Log/0.9.6 (RuneLite)")
+            .header("User-Agent", "GIM-Collection-Log/0.9.9 (RuneLite)")
             .post(RequestBody.create(MediaType.get("application/json"), gson.toJson(payload)))
             .build();
     try (Response r = client.newCall(req).execute()) {

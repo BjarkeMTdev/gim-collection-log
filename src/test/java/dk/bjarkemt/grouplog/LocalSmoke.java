@@ -454,6 +454,7 @@ public class LocalSmoke {
             return null;
           });
       waitFor(p, "1 / 314");
+      waitFor(p, "Credits & licences");
       searchFor(p, "Zulrah");
       edt(() -> {
         if (find(p, "  Group KC 321") == null || find(p, "Group KC ") != null
@@ -579,6 +580,7 @@ public class LocalSmoke {
       waitFor(p, "Owned ×1 — Glass Sentinel / Amber shard");
       click(p, "Sign out");
       waitFor(p, "Connect");
+      waitFor(p, "Credits & licences");
       if (store.read() != null) throw new AssertionError("Login survived sign out");
       System.out.println(
           "PASS: restore, add, remote publication, notification, new item, duplicate, undo and sign"

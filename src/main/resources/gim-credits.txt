@@ -1,0 +1,11 @@
+GIM Collection Log is an independent fan project maintained by BjarkeMTdev. The BSD 2-Clause licence covers our original code. Third-party code and artwork retain their own terms.
+
+Created using intellectual property belonging to Jagex Limited under the terms of Jagex's Fan Content Policy. This content is not endorsed by or affiliated with Jagex.
+
+Old School RuneScape game artwork © Jagex Ltd. The software licences below do not grant rights to the game artwork. A source credit identifies where we obtained an image and does not establish permission to redistribute it.
+
+The Old School RuneScape Wiki supplied 65 boss images. Four more came from the Wise Old Man repository for Shellbane Gryphon, Royal Titans, Tombs of Amascut and Demonic Brutus.
+
+Wise Old Man provides public player snapshots for optional group kill counts. RuneLite provides the client API and displays item sprites in the sidebar. The website bundles item icons from the RuneLite static cache. Gradle builds the plugin.
+
+For licensing questions, copyright enquiries or requests to correct a credit, email BjarkeMTdev at dev@bjarkemt.dk. Please identify the work and where it appears.

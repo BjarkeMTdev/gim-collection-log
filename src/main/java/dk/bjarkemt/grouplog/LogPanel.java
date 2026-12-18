@@ -184,6 +184,15 @@ final class LogPanel extends PluginPanel {
     login(" ");
   }
 
+  private JButton creditsButton() {
+    JButton link = button("Credits & licences", () -> Credits.show(this));
+    link.setForeground(MINT);
+    link.setContentAreaFilled(false);
+    link.setOpaque(false);
+    link.setToolTipText("View acknowledgements, image sources and licensing contact");
+    return link;
+  }
+
   private void login(String message) {
     removeAll();
     JPanel form = column();
@@ -242,6 +251,7 @@ final class LogPanel extends PluginPanel {
     note.setText(message);
     form.add(note);
     add(form, BorderLayout.NORTH);
+    add(creditsButton(), BorderLayout.SOUTH);
     revalidate();
     repaint();
   }
@@ -359,7 +369,11 @@ final class LogPanel extends PluginPanel {
     footer.setBorder(new EmptyBorder(5, 9, 5, 9));
     footer.add(note);
     footer.add(undo, BorderLayout.EAST);
-    add(footer, BorderLayout.SOUTH);
+    JPanel bottom = new JPanel(new BorderLayout());
+    bottom.setBackground(BG);
+    bottom.add(footer);
+    bottom.add(creditsButton(), BorderLayout.SOUTH);
+    add(bottom, BorderLayout.SOUTH);
     revalidate();
     repaint();
     sync(null);
@@ -1371,7 +1385,7 @@ final class LogPanel extends PluginPanel {
   }
 
   static boolean hostedBeta() {
-    return "https://gim-log-staging.gim-collection-logbjarkemtworkersdev.workers.dev".equals(Website.ORIGIN);
+    return "https://gim-log.dev".equals(Website.ORIGIN);
   }
 
   private void showAuto() {

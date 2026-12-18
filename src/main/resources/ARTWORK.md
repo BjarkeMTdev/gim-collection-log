@@ -6,6 +6,8 @@
 
 Old School RuneScape game artwork © Jagex Ltd. Boss icons from Wise Old Man and the Old School RuneScape Wiki. These images are bundled with the project. The project code license does not cover these images.
 
+For licensing questions, copyright enquiries or requests to correct a credit, email BjarkeMTdev at dev@bjarkemt.dk. Please identify the work and where it appears.
+
 ## Boss files
 
 - [Tempoross](https://oldschool.runescape.wiki/images/Tempoross_icon.png)

@@ -13,6 +13,23 @@ import okio.Buffer;
 import org.junit.Test;
 
 public class HostedBetaTest {
+  @Test public void noticesArePackagedAndAvailableOffline() throws Exception {
+    javax.swing.SwingUtilities.invokeAndWait(() -> {
+      javax.swing.JPanel panel = Credits.content();
+      javax.swing.JTabbedPane tabs = (javax.swing.JTabbedPane) panel.getComponent(0);
+      assertEquals(3, tabs.getTabCount());
+      String[] expected = {"Jagex Limited", "Ruben Amendoeira", "Tempoross_icon.png"};
+      for (int i = 0; i < expected.length; i++) {
+        javax.swing.JScrollPane scroll = (javax.swing.JScrollPane) tabs.getComponentAt(i);
+        javax.swing.JTextArea page = (javax.swing.JTextArea) scroll.getViewport().getView();
+        assertTrue(page.getText().contains(expected[i]));
+        assertFalse(page.isEditable());
+      }
+      javax.swing.JPanel footer = (javax.swing.JPanel) panel.getComponent(1);
+      assertEquals("dev@bjarkemt.dk", ((javax.swing.JTextField) footer.getComponent(1)).getText());
+    });
+  }
+
   private static final String MEMBER = "gim_m_" + "a".repeat(32) + "." + "b".repeat(43);
 
   @Test public void existingLoginAndConsentStaySeparate() throws Exception {
